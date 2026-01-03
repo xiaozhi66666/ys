@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育部教育考试院雅思考试报名 网站</title>
+    <link rel="stylesheet" href="./font_s2yjjjf2dr/iconfont.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #edeff1;
+        }
+        
+        header {
+            background-color: #e31836;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+        }
+        
+        header :last-child {
+            padding-top: 30px;
+        }
+        
+        nav {
+            background-color: #414042;
+            padding-top: 20px;
+        }
+        
+        li {
+            list-style: none;
+            margin: 0 5px;
+        }
+        
+        .menu {
+            display: flex;
+            color: #fff;
+            flex-wrap: wrap;
+        }
+        
+        ul {
+            background-color: #58585b;
+            padding: 16px 13px;
+        }
+        
+        main {
+            padding: 20px 10px;
+            /* 移除所有过渡，避免还原时抖动 */
+        }
+        
+        .container {
+            background-color: #fff;
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+        /* 固定容器样式：极致简洁，无过渡 */
+        
+        .fixed-container {
+            position: fixed;
+            top: 0;
+            left: 10px;
+            /* 精准匹配main的left padding */
+            right: 10px;
+            /* 精准匹配main的right padding */
+            z-index: 9999;
+            margin: 0;
+            /* 清除margin，避免位置偏移 */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: none !important;
+            /* 强制禁用过渡 */
+        }
+        /* 占位容器：固定时显示，填充原容器位置，避免布局塌陷 */
+        
+        .placeholder-container {
+            height: 0;
+            overflow: hidden;
+            transition: none !important;
+        }
+        
+        .info {
+            padding: 13px 10px;
+        }
+        
+        .content {
+            margin-left: 10px;
+        }
+        
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .score-table thead th {
+            background-color: #005dcb;
+            color: #fff;
+            padding: 12px 10px;
+            text-align: left;
+            border: none;
+            width: 100%;
+        }
+        
+        .score-table td {
+            padding: 15px 0;
+            border: 1px solid #e5e5e5;
+            font-size: 13px;
+        }
+        
+        .score-table td:first-child {
+            width: 30%;
+            font-weight: 700;
+            text-align: right;
+            padding: 10px 8px;
+            color: #333;
+            background-color: #f8f8f8 !important;
+        }
+        
+        .score-table td:last-child {
+            color: #666;
+            padding-left: 8px;
+        }
+        
+        .score-table tbody tr:nth-child(odd) td:last-child {
+            background-color: #f8f8f8;
+        }
+        
+        .score-table tbody tr:nth-child(even) td:last-child {
+            background-color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <p>联系我们</p>
+            <p>English Version</p>
+        </header>
+        <nav>
+            <img src="./imgs/newlogo-1.png" alt="雅思logo1">
+            <img src="./imgs/newlogo-2.png" alt="雅思logo2">
+            <p style="color: #fff;margin-bottom: 20px;">
+                英国文化教育协会雅思考试
+            </p>
+            <div class="menu">
+                <ul style="display: flex;justify-content: space-between;">
+                    <li style="margin: 0 8px;">首页</li>
+                    <li style="margin: 0 8px;">我的主页</li>
+                    <li style="margin: 0 8px;">关于雅思 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span> </li>
+                    <li style="margin: 0 8px;">报名 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span></li>
+                </ul>
+                <ul style="display: flex;justify-content: space-between;">
+                    <li>备战雅思 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span></li>
+                    <li>考试当日 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span></li>
+                    <li>考后服务 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span></li>
+                </ul>
+                <ul style="display: flex;justify-content: space-between;">
+                    <li>常见问题 <span class="iconfont icon-choose-copy" style="color: #777;font-size: 12px;"></span></li>
+                    <li>文档下载</li>
+                </ul>
+            </div>
+        </nav>
+        <main>
+            <!-- 新增：占位容器，固定时填充原位置 -->
+            <div id="placeholder" class="placeholder-container"></div>
+            <!-- 目标容器 -->
+            <div id="fixedTarget" class="container">
+                <div class="info">
+                    <h2 style="color: #535355;font-size: 22px;">
+                        &nbsp&nbsp教育部教育考试院雅思考试报名 网站
+                    </h2>
+                    <div class="content">
+                        <p style="color: #a19ea3;font-weight: 500;">
+                            NEEA ID
+                        </p>
+                        <p style="margin: 6px 0;font-weight: 700;">
+                            55303189
+                        </p>
+                        <p style="color: #a19ea3;font-weight: 500;">
+                            姓名(中文)
+                        </p>
+                        <p style="margin: 6px 0;font-weight: 700;">
+                            李越
+                        </p>
+                        <p style="color: #a19ea3;margin: 6px 0;font-weight: 500;">
+                            姓名(拼音/英文)
+                        </p>
+                        <p style="font-weight: 700;">
+                            LI YUE
+                        </p>
+                    </div>
+                </div>
+                <p style="border-bottom: 2px solid #ccc; padding: 10px; text-align: center;color: #2b6f99;">
+                    <span class="iconfont icon-zhuye" style="color: #2b6f99;"></span> 我的主页
+                </p>
+                <p style="border-bottom: 2px solid #ccc; padding: 10px; text-align: center;color: #2b6f99;">
+                    <span class="iconfont icon-briefcase-full" style="color: #2b6f99;"></span> 财务信息
+                </p>
+                <p style="border-bottom: 2px solid #ccc; padding: 10px; text-align: center;color: #e31836;">
+                    <span class="iconfont icon-ai240" style="color: #e31836;font-size: 18px;"></span> 退出登录
+                </p>
+            </div>
+            <div class="container" style="padding: 10px 20px;">
+                <h2 style="border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                    查看成绩
+                </h2>
+                <table class="score-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="border-radius: 3px;">考试信息</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>考试类型</td>
+                            <td>用于英国签证及移民的雅思考试</td>
+                        </tr>
+                        <tr>
+                            <td>笔试方式</td>
+                            <td style="display: flex;">
+                                <span class="iconfont icon-diannao" style="display: block;
+    background-color: #e11636;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    color: #fff;margin-right: 5px;"></span> 机考
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>笔试日期</td>
+                            <td>2025年12月30日 星期二 <span style="font-weight: 700;">上午场</span></td>
+                        </tr>
+                        <tr>
+                            <td>口试方式</td>
+                            <td style="display: flex;">
+                                <span class="iconfont icon-video" style="display: block;
+                            background-color: #bc5fa3;
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 50%;
+                            text-align: center;
+                            line-height: 20px;
+                            color: #fff;margin-right: 5px;"></span> 视频通话口试
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>口试日期</td>
+                            <td>2025年12月30日 16:20(24小时制)</td>
+                        </tr>
+                        <tr>
+                            <td>考点名称</td>
+                            <td style="color: #2083cb;">杭州电子科技大学雅思机考考点UKVI<br /> <span style="color: #e11636;">
+                                    请务必在考试前持续关注
+                                </span>：雅思考点入校/入场要求
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>考试类型</td>
+                            <td>学术类</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0;">注册号(用<br /> 于雅思报名<br />注册过程)</td>
+                            <td style="padding-top: 0;">22662976</td>
+                        </tr>
+                        <tr>
+                            <td>考号</td>
+                            <td>628060</td>
+                        </tr>
+                        <tr>
+                            <td>出席/缺席</td>
+                            <td>出席</td>
+                        </tr>
+                        <tr>
+                            <td>考试成绩</td>
+                            <td>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;font-weight: 400;">
+                                            听力</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            阅读</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            写作</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            口语</td>
+                                        <td style="width: 28%; text-align: center; padding: 10px; border: 1px solid #ddd;">
+                                            总成绩</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;font-weight: 400;">
+                                            7.5</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            7.5</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            6.0</td>
+                                        <td style="width: 18%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            6.5</td>
+                                        <td style="width: 28%; text-align: center; padding: 7px; border: 1px solid #ddd;">
+                                            7.0</td>
+                                    </tr>
+                                </table>
+                                <p style="margin: 13px 0;color: #2083cb;">
+                                    推心考成须捆还及挺开建以<br />雅思考试成绩与中国英语能力等级<br />量表对接结果
+                                </p>
+                                <div>
+                                    <p>
+                                        成绩单证书号:成绩单证书号:
+                                    </p>
+                                    <p>
+                                        25CX628060LIY208A
+                                    </p>
+                                </div>
+                                <div style="background-color: #d9edf6;border-radius: 3px; padding: 6px 10px;">
+                                    <h4>
+                                        重要提示:
+                                    </h4>
+                                    <ul style="background-color: #d9edf6;list-style:disc;">
+                                        <li style="list-style: disc;
+    margin: 0 5px;
+    color: #558bad;">请在成绩发布日21点之后登录报名网站查询成绩;</li>
+                                        <li style="list-style: disc;
+    margin: 0 5px;
+    color: #558bad;">机考成绩单将于笔试日期后第6天(法定节假日除外)以快递方式为您寄送;</li>
+                                        <li style="list-style: disc;
+    margin: 0 5px;
+    color: #558bad;">考试成绩以您最终收到的成绩单为准，本网站信息仅供参考。</li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>成绩复议</td>
+                            <td>
+                                <button style="padding: 6px 10px; background-color: #0375cc;color: #fff;border: unset;border-radius: 3px;">
+                                    申请成绩复议
+                                </button>
+                                <span>
+                                    申请截止时间<br />申请成绩复议2026年2月11日23:59:59(24小时制)
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>成绩单寄送寄状态</td>
+                            <td>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="width: 15%;">寄送日期</td>
+                                        <td>2026-01-03</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 15%;">快递单号</td>
+                                        <td>SF3268767773691</td>
+                                    </tr>
+                                </table>
+                                <p>
+                                    &nbsp;请您通过以下方式查询快递状<br />态：<br /> &nbsp;登录顺丰快递官方网站: <span style="color: #0e82cb;">http://www.sf-express.com</span>
+                                    <br />&nbsp;联系顺丰快递客服电话:95338<br />&nbsp;关注顺丰微信公众号:顺丰速<br />运
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>成绩单寄送地址</td>
+                            <td>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="width: 15%;">寄送地址</td>
+                                        <td style="background-color: #f8f8f8 !important;">浙江 温州 瓯海区 茶山街<br /> 道温州商学院综合体下快
+                                            <br />地递站
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 15%;background-color: #fff !important;">邮政编码</td>
+                                        <td>325035</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 15%;">手机号码</td>
+                                        <td style="background-color: #f8f8f8 !important;">188****4273</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 15%;background-color: #fff !important;;">座机号码</td>
+                                        <td></td>
+                                    </tr>
+                                </table>
+                                <div style="background-color: #d9edf6;border-radius: 3px; padding: 6px 10px;margin: 20px 0;">
+                                    <p style="color: #558bad;">
+                                        原始成绩单寄送地址可在<br /> 笔试日当天24:00前点此按<br /> 钮修改; <br />成绩复议结果寄送地址可<br /> 在提交申请后3周内点击此
+                                        <br /> 按钮修改。
+                                    </p>
+                                </div>
+                                <button style="padding: 6px 10px;
+    border: unset;
+    font-size: 12px;
+    color: currentColor;
+    border-radius: 5px;">
+                                    修改成绩单寄送地址
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="border-radius: 3px;"><button style="padding: 6px 10px; background-color: #0375cc;color: #fff;border: unset;border-radius: 3px;">查看报名表</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        <footer>
+            <div style="background-color: #e71135;width: 100%; height: 10px;">
+            </div>
+            <div style="background-color: #414143;padding: 30px 0;">
+                <div class="img" style="padding-left: 10px;display: flex;">
+                    <img src="./imgs/newlogo-4.png" alt="">
+                    <img src="./imgs/newlogo-1.png" alt="" style="margin: 0 10px;">
+                    <img src="./imgs/newlogo-2.png" alt="">
+                </div>
+                <p style="color: #fff;padding-left: 21%;
+    padding-top: 7px;">
+                    英国文化教育协会雅思考试
+                </p>
+                <p style="color: #848181;
+    font-size: 14px;
+    margin: 6px 0;
+    font-weight: 700;">
+                    关注雅思：
+                </p>
+                <div>
+                    <img src="./imgs/newlogo-5.png" alt="">
+                    <img src="./imgs/newlogo-6.png" alt="" style="margin: 0 10px;">
+                    <img src="./imgs/newlogo-7.png" alt="">
+                </div>
+                <p style="color: #fff;
+    font-size: 13px;">
+                    Copyright ©2026 教育部教育考试院 雅思报名网站 <span style="text-align: center;">Powered </span>
+                </p>
+                <p style="text-align: center;color: #fff;
+    font-size: 13px;margin-top: 6px;">
+                    By: B5G82S5
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 获取核心元素
+        const fixedTarget = document.getElementById('fixedTarget');
+        const placeholder = document.getElementById('placeholder');
+        const main = document.querySelector('main');
+
+        // 缓存关键值：容器高度、原始位置（页面加载时计算一次）
+        const targetHeight = fixedTarget.offsetHeight;
+        const targetOriginalTop = fixedTarget.offsetTop; // 容器原始顶部位置
+        let lastScrollTop = window.pageYOffset; // 记录上一次滚动位置，判断滚动方向
+
+        // 滚动处理函数（无防抖，保证即时性）
+        function handleScroll() {
+            const currentScrollTop = window.pageYOffset; // 当前滚动位置
+            const rect = fixedTarget.getBoundingClientRect(); // 容器相对于视口的位置
+
+            // 1. 滚动向上/回到原始位置：还原容器
+            if (currentScrollTop < targetOriginalTop || rect.top > 0) {
+                fixedTarget.classList.remove('fixed-container');
+                placeholder.style.height = '0'; // 清空占位
+                main.style.paddingTop = '20px'; // 恢复原始padding
+            }
+            // 2. 滚动向下/容器顶出视口：固定容器
+            else if (rect.top <= 0) {
+                fixedTarget.classList.add('fixed-container');
+                placeholder.style.height = `${targetHeight}px`; // 占位填充原位置
+                main.style.paddingTop = '20px'; // 无需额外padding，占位已填充
+            }
+
+            // 更新上一次滚动位置
+            lastScrollTop = currentScrollTop;
+        }
+
+        // 监听滚动事件（即时响应，不防抖）
+        window.addEventListener('scroll', handleScroll);
+
+        // 窗口大小变化时重新校准
+        window.addEventListener('resize', function() {
+            // 重新计算原始位置（响应式布局可能改变位置）
+            targetOriginalTop = fixedTarget.offsetTop;
+            handleScroll(); // 强制触发一次校准
+        });
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', handleScroll);
+    </script>
+</body>
+
+</html>
